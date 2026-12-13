@@ -1,0 +1,533 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صانع السيرة الذاتية</title>
+
+  <!-- Google Fonts with System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Cairo"', '"Tajawal"', "system-ui", "-apple-system", "Segoe UI", "Tahoma", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --accent: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Cairo", "Tajawal", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 88% 3%, rgba(30, 58, 138, 0.06), transparent 36%),
+        radial-gradient(circle at 12% 10%, rgba(15, 118, 110, 0.05), transparent 34%);
+      min-height: 100vh;
+    }
+
+    .soft-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 10px 26px -16px rgba(15, 23, 42, 0.1);
+    }
+
+    .tap-btn {
+      min-height: 44px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tap-btn:active {
+      transform: scale(0.98);
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background-color: #ffffff;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    textarea.field-input {
+      min-height: 84px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .accent-swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 2px solid rgba(15, 23, 42, 0.14);
+      cursor: pointer;
+      transition: transform 0.12s ease, outline-color 0.12s ease;
+    }
+
+    .accent-swatch:hover {
+      transform: scale(1.07);
+    }
+
+    .accent-swatch.is-active {
+      outline: 3px solid #0f172a;
+      outline-offset: 2px;
+    }
+
+    /* Step Navigation Pills */
+    .step-pill {
+      min-height: 40px;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .step-pill.is-active {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.25);
+    }
+
+    .step-pill:not(.is-active) {
+      background-color: #f1f5f9;
+      color: #475569;
+    }
+
+    .step-pill:not(.is-active):hover {
+      background-color: #e2e8f0;
+    }
+
+    /* ---------------------------------------------------------------------
+       A4 SHEET SCALING WRAPPER & EXACT A4 PAPER GEOMETRY
+       --------------------------------------------------------------------- */
+    .a4-viewport {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 6px 0 16px;
+    }
+
+    .a4-scale-holder {
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    .a4-paper {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #1e293b;
+      box-shadow: 0 18px 44px -16px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      position: relative;
+      font-family: "Cairo", "Tajawal", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    /* Photo Crop Frame Inside CV & Editor */
+    .cv-photo-box {
+      overflow: hidden;
+      position: relative;
+      background-color: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .cv-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: center center;
+    }
+
+    /* ---------------------------------------------------------------------
+       CLEAN A4 PRINT / PDF EXPORT STYLES
+       --------------------------------------------------------------------- */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 210mm !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #previewColumn {
+        display: block !important;
+        width: 210mm !important;
+        max-width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .a4-viewport {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+
+      .a4-scale-holder {
+        transform: none !important;
+        width: 210mm !important;
+        height: auto !important;
+        margin: 0 !important;
+      }
+
+      .a4-paper {
+        width: 210mm !important;
+        min-height: 297mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       1. TOP HEADER BAR
+       ===================================================================== -->
+  <header class="no-print sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div
+          id="brandBadge"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white shadow-sm"
+          style="background-color: #1e3a8a;"
+          aria-hidden="true"
+        >
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <circle cx="10" cy="13" r="2" />
+            <path d="M7 18c.6-1.5 1.8-2.2 3-2.2s2.4.7 3 2.2" />
+          </svg>
+        </div>
+
+        <div>
+          <h1 class="text-lg font-black tracking-tight text-slate-900 sm:text-2xl">صانع السيرة الذاتية</h1>
+          <p class="text-xs font-medium text-slate-500">أضف صورتك وبياناتك واحفظ سيرتك كملف PDF محترم</p>
+        </div>
+      </div>
+
+      <!-- Quick Top Actions -->
+      <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+        <button
+          type="button"
+          id="fillSampleBtn"
+          class="tap-btn flex-1 border border-slate-200 bg-slate-100 px-3 text-xs text-slate-700 hover:bg-slate-200/80 sm:flex-initial sm:text-sm"
+        >
+          تعبئة مثال جاهز
+        </button>
+
+        <button
+          type="button"
+          id="clearAllBtn"
+          class="tap-btn flex-1 border border-slate-200 bg-white px-3 text-xs text-slate-600 hover:bg-rose-50 hover:text-rose-700 sm:flex-initial sm:text-sm"
+        >
+          مسح الكل
+        </button>
+
+        <button
+          type="button"
+          id="printPdfBtn"
+          class="tap-btn inline-flex w-full items-center justify-center gap-2 px-5 text-sm text-white shadow-md sm:w-auto"
+          style="background-color: #1e3a8a;"
+        >
+          <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span>حفظ / طباعة PDF احترافي</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       IN-PAGE NOTIFICATION / CONFIRMATION BANNER (No alert() or confirm())
+       ===================================================================== -->
+  <div class="no-print mx-auto max-w-7xl px-4 pt-3 sm:px-6">
+    <div
+      id="toastBanner"
+      role="status"
+      aria-live="polite"
+      class="hidden flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-bold text-slate-900 shadow-sm"
+    >
+      <span id="toastMessage"></span>
+      <div id="toastActions" class="flex items-center gap-2"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MOBILE VIEW SWITCHER (Edit Data vs Live A4 Preview)
+       ===================================================================== -->
+  <div class="no-print sticky top-[72px] z-20 mx-auto max-w-7xl px-4 pt-3 lg:hidden">
+    <div class="grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200 bg-white/95 p-1.5 shadow-sm backdrop-blur">
+      <button
+        type="button"
+        id="mobileEditTabBtn"
+        class="tap-btn rounded-xl text-sm text-white shadow-sm"
+        style="background-color: #1e3a8a;"
+      >
+        تعديل البيانات
+      </button>
+      <button
+        type="button"
+        id="mobilePreviewTabBtn"
+        class="tap-btn rounded-xl bg-slate-100 text-sm text-slate-700 hover:bg-slate-200"
+      >
+        معاينة السيرة الذاتية
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN SPLIT WORKSPACE (Editor Left/Right + Live A4 Sheet)
+       ===================================================================== -->
+  <main class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-5 sm:px-6 lg:grid-cols-12">
+    <!-- ===================================================================
+         EDITOR COLUMN (6 cols on Desktop)
+         =================================================================== -->
+    <section id="editorColumn" class="no-print space-y-4 lg:col-span-6">
+      <!-- Design & Template Quick Bar -->
+      <div class="soft-card space-y-4 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-black text-slate-900">شكل ولغة السيرة الذاتية</h2>
+            <p class="text-xs text-slate-500">اختر القالب واللون المناسب لمجالك</p>
+          </div>
+
+          <!-- CV Language Direction Toggle -->
+          <div class="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1">
+            <button
+              type="button"
+              id="cvLangArBtn"
+              class="rounded-lg bg-white px-3 py-1.5 text-xs font-extrabold text-slate-900 shadow-sm"
+            >
+              عربي (RTL)
+            </button>
+            <button
+              type="button"
+              id="cvLangEnBtn"
+              class="rounded-lg px-3 py-1.5 text-xs font-extrabold text-slate-600 hover:text-slate-900"
+            >
+              English (LTR)
+            </button>
+          </div>
+        </div>
+
+        <!-- Template Selector -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            id="tplClassicBtn"
+            class="tap-btn flex flex-col items-start justify-center border-2 px-3.5 py-2 text-right"
+          >
+            <span class="text-xs font-black sm:text-sm">كلاسيكي احترافي</span>
+            <span class="text-[11px] font-medium text-slate-500">عمود واحد مرتب وواضح</span>
+          </button>
+
+          <button
+            type="button"
+            id="tplModernBtn"
+            class="tap-btn flex flex-col items-start justify-center border-2 px-3.5 py-2 text-right"
+          >
+            <span class="text-xs font-black sm:text-sm">عصري بعمود جانبي</span>
+            <span class="text-[11px] font-medium text-slate-500">شريط جانبي للصورة والمهارات</span>
+          </button>
+        </div>
+
+        <!-- Accent Color Swatches -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+          <span class="text-xs font-extrabold text-slate-700">لون التصميم الرئيسي:</span>
+          <div id="accentSwatchesList" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Step Navigation Bar -->
+      <nav aria-label="أقسام السيرة الذاتية" class="soft-card p-2">
+        <div id="stepPillsContainer" class="flex gap-1.5 overflow-x-auto pb-1">
+          <button type="button" data-step="photo" class="step-pill is-active">1. الصورة الشخصية</button>
+          <button type="button" data-step="personal" class="step-pill">2. البيانات الأساسية</button>
+          <button type="button" data-step="experience" class="step-pill">3. الخبرات</button>
+          <button type="button" data-step="education" class="step-pill">4. التعليم</button>
+          <button type="button" data-step="skills" class="step-pill">5. المهارات واللغات</button>
+        </div>
+      </nav>
+
+      <!-- =================================================================
+           STEP 1: EASY PERSONAL PHOTO UPLOAD & ADJUSTMENT TOOL
+           ================================================================= -->
+      <div id="step-photo" class="step-panel soft-card space-y-4 p-5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-black text-slate-900">إضافة وضبط صورتك الشخصية</h3>
+            <p class="text-xs text-slate-500">ارفع صورة واضحة واضبط الإطار والتقريب بسهولة، أو اتركها بدون صورة.</p>
+          </div>
+          <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600">اختياري</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:flex-row">
+          <!-- Live Photo Framing Preview -->
+          <div
+            id="editorPhotoPreviewBox"
+            class="cv-photo-box flex h-28 w-28 items-center justify-center rounded-full border-4 border-white shadow-md"
+          >
+            <img id="editorPhotoPreviewImg" alt="معاينة الصورة الشخصية" class="hidden" />
+            <div id="editorPhotoPlaceholder" class="flex flex-col items-center justify-center text-slate-400">
+              <svg class="h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span class="mt-1 text-[10px] font-bold">بدون صورة</span>
+            </div>
+          </div>
+
+          <!-- Upload & Remove Buttons -->
+          <div class="flex w-full flex-1 flex-col gap-2.5">
+            <input type="file" id="photoFileInput" accept="image/*" class="hidden" />
+            <button
+              type="button"
+              id="uploadPhotoBtn"
+              class="tap-btn inline-flex items-center justify-center gap-2 px-4 text-sm text-white shadow-sm"
+              style="background-color: #1e3a8a;"
+            >
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span>إضافة صورتك الشخصية</span>
+            </button>
+
+            <button
+              type="button"
+              id="removePhotoBtn"
+              class="tap-btn hidden border border-rose-200 bg-rose-50 px-4 text-xs text-rose-700 hover:bg-rose-100"
+            >
+              حذف الصورة
+            </button>
+          </div>
+        </div>
+
+        <!-- Photo Frame & Position Controls -->
+        <div id="photoAdjustControls" class="space-y-4 rounded-2xl border border-slate-200 p-4">
+          <!-- Frame Shape Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-700">شكل إطار الصورة:</span>
+            <div class="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1">
+              <button type="button" id="shapeCircleBtn" class="rounded-lg bg-white px-3 py-1.5 text-xs font-extrabold text-slate-900 shadow-sm">
+                دائري
+              </button>
+              <button type="button" id="shapeSquareBtn" class="rounded-lg px-3 py-1.5 text-xs font-extrabold text-slate-600">
+                مربع ناعم
+              </button>
+            </div>
+          </div>
+
+          <!-- Zoom Slider (80% to 150%) -->
+          <div>
+            <div class="mb-1 flex items-center justify-between">
+              <label for="photoZoomRange" class="text-xs font-extrabold text-slate-700">تكبير / تصغير الصورة</label>
+              <span id="photoZoomLabel" class="text-xs font-black text-slate-600" dir="ltr">100%</span>
+            </div>
+            <input
+              type="range"
+              id="photoZoomRange"
+              min="80"
+              max="150"
+              step="2"
+              value="100"
+              class="h-2 w-full cursor-pointer accent-blue-900"
+            />
+          </div>
+
+          <!-- Horizontal & Vertical Offset Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+            <span class="text-xs font-extrabold text-slate-700">تحريك موضع الوجه داخل الإطار:</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="photoUpBtn" title="تحريك لأعلى" class="tap-btn w-10 border border-slate-200 bg-slate-50 text-sm hover:bg-slate-100">▲</button>
+              <button type="button" id="photoDownBtn" title="تحريك لأسفل" class="tap-btn w-10 border border-slate-200 bg-slate-50 text-sm hover:bg-slate-100">▼</button>
+              <button type="button" id="photoRightBtn" title="تحريك يمين" class="tap-btn w-10 border border-slate-200 bg-slate-50 text-sm hover:bg-slate-100">►</button>
+              <button type="button" id="photoLeftBtn" title="تحريك يسار" class="tap-btn w-10 border border-slate-200 bg-slate-50 text-sm hover:bg-slate-100">◄</button>
+              <button type="button" id="photoResetPosBtn" class="tap-btn border border-slate-200 bg-white px-2.5 text-xs text-slate-600 hover:bg-slate-100">ضبط</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button type="button" data-next-
