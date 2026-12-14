@@ -6,15 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>صانع السيرة الذاتية</title>
   <style>
+    /* =====================================================================
+       DESIGN TOKENS & SOFT LIGHT PALETTE (GREEN / BLUE ACCENTS)
+       ===================================================================== */
     :root {
-      --bg-page: #f4f7fb;
+      --bg-page: #f3f8f6;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --border: #dce4ee;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --accent: #1e3a8a;
-      --accent-soft: #eff6ff;
+      --surface-soft: #f7fbf9;
+      --border: #d9e6e0;
+      --text-main: #102a27;
+      --text-muted: #5b726e;
+      --accent: #15803d;
+      --accent-soft: #dcfce7;
+      --accent-hover: #166534;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
       --radius-card: 20px;
@@ -33,14 +37,14 @@
       background-color: var(--bg-page);
       color: var(--text-main);
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      line-height: 1.5;
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
     body {
       background-image:
-        radial-gradient(circle at 90% 2%, rgba(30, 58, 138, 0.06), transparent 38%),
-        radial-gradient(circle at 10% 12%, rgba(15, 118, 110, 0.05), transparent 36%);
+        radial-gradient(circle at 92% 4%, rgba(21, 128, 61, 0.07), transparent 40%),
+        radial-gradient(circle at 8% 14%, rgba(3, 105, 161, 0.06), transparent 38%);
       min-height: 100vh;
     }
 
@@ -51,13 +55,13 @@
       font-family: inherit;
     }
 
-    /* ---------------------------------------------------------------------
-       TOP HEADER BAR
-       --------------------------------------------------------------------- */
-    .app-header {
+    /* =====================================================================
+       TOP HEADER
+       ===================================================================== */
+    .top-header {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 30;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
@@ -74,13 +78,13 @@
       gap: 12px;
     }
 
-    .brand-box {
+    .brand {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .brand-icon {
+    .brand-badge {
       width: 44px;
       height: 44px;
       border-radius: 14px;
@@ -90,7 +94,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.35);
+      box-shadow: 0 6px 16px -6px rgba(16, 42, 39, 0.28);
     }
 
     .brand-title {
@@ -106,30 +110,30 @@
       color: var(--text-muted);
     }
 
-    .header-actions {
+    .header-btns {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    /* ---------------------------------------------------------------------
-       BUTTONS & INPUTS
-       --------------------------------------------------------------------- */
+    /* =====================================================================
+       BUTTONS, INPUTS & CONTROLS
+       ===================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
       min-height: 42px;
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: var(--radius-btn);
       border: 1.5px solid transparent;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .btn:active {
@@ -139,40 +143,40 @@
     .btn-primary {
       background-color: var(--accent);
       color: #ffffff;
-      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.35);
+      box-shadow: 0 6px 16px -6px rgba(16, 42, 39, 0.28);
     }
 
     .btn-primary:hover {
-      opacity: 0.93;
+      background-color: var(--accent-hover);
     }
 
     .btn-soft {
-      background-color: #f1f5f9;
-      color: #334155;
-      border-color: #e2e8f0;
+      background-color: #eef5f1;
+      color: var(--text-main);
+      border-color: var(--border);
     }
 
     .btn-soft:hover {
-      background-color: #e2e8f0;
+      background-color: #e1ece6;
     }
 
     .btn-outline {
       background-color: #ffffff;
-      color: #334155;
-      border-color: #cbd5e1;
+      color: var(--text-main);
+      border-color: #c8dbd3;
     }
 
     .btn-outline:hover {
-      background-color: #f8fafc;
+      background-color: var(--surface-soft);
     }
 
-    .btn-danger-soft {
+    .btn-danger {
       background-color: var(--danger-soft);
       color: var(--danger);
       border-color: #fecaca;
     }
 
-    .btn-danger-soft:hover {
+    .btn-danger:hover {
       background-color: #fee2e2;
     }
 
@@ -183,16 +187,43 @@
       border-radius: 10px;
     }
 
-    .field-group {
+    .seg-bar {
+      display: inline-flex;
+      background-color: #eef5f1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      min-height: 34px;
+      padding: 5px 12px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-btn.is-active {
+      background-color: #ffffff;
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(16, 42, 39, 0.08);
+    }
+
+    .field {
       display: flex;
       flex-direction: column;
       gap: 5px;
     }
 
-    .field-label {
+    .label {
       font-size: 12.5px;
       font-weight: 700;
-      color: #334155;
+      color: var(--text-main);
     }
 
     .input {
@@ -200,7 +231,7 @@
       min-height: 42px;
       padding: 9px 12px;
       border-radius: 12px;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid #c8dbd3;
       background-color: #ffffff;
       color: var(--text-main);
       font-size: 14px;
@@ -211,25 +242,25 @@
 
     .input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     textarea.input {
-      min-height: 82px;
+      min-height: 84px;
       resize: vertical;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    /* ---------------------------------------------------------------------
+    /* =====================================================================
        IN-PAGE BANNER (NO alert() OR confirm())
-       --------------------------------------------------------------------- */
-    .banner-wrap {
+       ===================================================================== */
+    .banner-container {
       max-width: 1280px;
       margin: 10px auto 0;
       padding: 0 16px;
     }
 
-    .toast-banner {
+    .notice-banner {
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -237,58 +268,58 @@
       gap: 10px;
       padding: 11px 15px;
       border-radius: 14px;
-      background-color: #eff6ff;
-      border: 1.5px solid #bfdbfe;
-      color: #1e3a8a;
+      background-color: var(--accent-soft);
+      border: 1.5px solid rgba(21, 128, 61, 0.25);
+      color: var(--text-main);
       font-size: 13.5px;
       font-weight: 700;
     }
 
-    .toast-banner.is-visible {
+    .notice-banner.is-visible {
       display: flex;
     }
 
-    .toast-banner.is-error {
-      background-color: #fef2f2;
+    .notice-banner.is-error {
+      background-color: var(--danger-soft);
       border-color: #fecaca;
       color: #991b1b;
     }
 
-    .toast-actions {
+    .notice-actions {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    /* ---------------------------------------------------------------------
-       MOBILE VIEW SWITCHER
-       --------------------------------------------------------------------- */
-    .mobile-switcher {
+    /* =====================================================================
+       MOBILE MODE SWITCHER
+       ===================================================================== */
+    .mobile-bar {
       display: none;
       max-width: 1280px;
       margin: 12px auto 0;
       padding: 0 16px;
     }
 
-    .mobile-switcher-box {
+    .mobile-bar-inner {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: #ffffff;
+      background-color: #ffffff;
       border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 6px;
     }
 
     @media (max-width: 980px) {
-      .mobile-switcher {
+      .mobile-bar {
         display: block;
       }
     }
 
-    /* ---------------------------------------------------------------------
-       MAIN WORKSPACE GRID
-       --------------------------------------------------------------------- */
+    /* =====================================================================
+       MAIN SPLIT WORKSPACE
+       ===================================================================== */
     .workspace {
       max-width: 1280px;
       margin: 0 auto;
@@ -303,177 +334,108 @@
       .workspace {
         grid-template-columns: 1fr;
       }
-      .workspace[data-mobile-view="edit"] .preview-col {
+      .workspace[data-mobile-view="edit"] .preview-pane {
         display: none;
       }
-      .workspace[data-mobile-view="preview"] .editor-col {
+      .workspace[data-mobile-view="preview"] .editor-pane {
         display: none;
       }
     }
 
-    .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 18px;
-      box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.14);
-    }
-
-    .editor-col {
+    .editor-pane {
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    /* ---------------------------------------------------------------------
-       DESIGN CONTROLS (TEMPLATE, COLOR, CV LANGUAGE)
-       --------------------------------------------------------------------- */
-    .design-top-row {
+    .card {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: 0 10px 26px -18px rgba(16, 42, 39, 0.16);
+    }
+
+    /* =====================================================================
+       SETTINGS BAR (THEME, CV LANGUAGE, STEP / SINGLE-SCREEN MODE)
+       ===================================================================== */
+    .settings-grid {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 12px;
     }
 
-    .seg-group {
+    .theme-pick {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-chip {
       display: inline-flex;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 6px 12px;
       border-radius: 12px;
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .seg-btn {
-      min-height: 34px;
-      padding: 5px 12px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      color: #475569;
+      border: 1.5px solid var(--border);
+      background-color: #ffffff;
+      color: var(--text-main);
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .seg-btn.is-active {
-      background: #ffffff;
-      color: var(--text-main);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-    }
-
-    .tpl-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .tpl-card-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-      padding: 11px 13px;
-      border-radius: 14px;
-      border: 2px solid #e2e8f0;
-      background: #ffffff;
-      text-align: right;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .tpl-card-btn.is-active {
+    .theme-chip.is-active {
       border-color: var(--accent);
       background-color: var(--accent-soft);
     }
 
-    .tpl-card-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--text-main);
+    .theme-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
 
-    .tpl-card-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .swatches-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid #f1f5f9;
-    }
-
-    .swatches-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .swatch-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      border: 2px solid rgba(15, 23, 42, 0.15);
-      cursor: pointer;
-      transition: transform 0.1s ease;
-    }
-
-    .swatch-btn:hover {
-      transform: scale(1.07);
-    }
-
-    .swatch-btn.is-active {
-      outline: 3px solid #0f172a;
-      outline-offset: 2px;
-    }
-
-    /* ---------------------------------------------------------------------
-       STEP TABS BAR
-       --------------------------------------------------------------------- */
-    .steps-bar {
+    .steps-nav {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       padding: 8px;
     }
 
-    .step-tab {
+    .step-btn {
       min-height: 40px;
       padding: 7px 13px;
       border-radius: 12px;
       border: none;
-      background: #f1f5f9;
-      color: #475569;
+      background-color: #eef5f1;
+      color: var(--text-muted);
       font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
     }
 
-    .step-tab.is-active {
-      background: var(--accent);
+    .step-btn.is-active {
+      background-color: var(--accent);
       color: #ffffff;
     }
 
-    .step-panel {
+    .section-block {
       display: none;
       flex-direction: column;
       gap: 14px;
     }
 
-    .step-panel.is-active {
+    .section-block.is-visible {
       display: flex;
     }
 
-    .panel-head {
+    .section-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -481,13 +443,14 @@
       gap: 8px;
     }
 
-    .panel-title {
+    .section-title {
       margin: 0;
       font-size: 17px;
       font-weight: 800;
+      color: var(--text-main);
     }
 
-    .panel-desc {
+    .section-hint {
       margin: 2px 0 0;
       font-size: 12.5px;
       color: var(--text-muted);
@@ -505,37 +468,37 @@
       }
     }
 
-    .step-footer {
+    .step-nav-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 6px;
-      border-top: 1px solid #f1f5f9;
+      padding-top: 8px;
+      border-top: 1px solid #e6efea;
     }
 
-    /* ---------------------------------------------------------------------
-       PHOTO UPLOAD & FRAMING EDITOR
-       --------------------------------------------------------------------- */
-    .photo-box-row {
+    /* =====================================================================
+       PHOTO UPLOAD, FRAME, ZOOM & PAN CONTROLS
+       ===================================================================== */
+    .photo-stage {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 16px;
       padding: 14px;
       border-radius: 16px;
-      border: 1.5px solid #e2e8f0;
-      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface-soft);
     }
 
-    .photo-preview-frame {
+    .photo-box {
       width: 108px;
       height: 108px;
       border-radius: 9999px;
       overflow: hidden;
-      background: #e2e8f0;
+      background-color: #e2ece7;
       border: 4px solid #ffffff;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 6px 16px rgba(16, 42, 39, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -543,7 +506,7 @@
       position: relative;
     }
 
-    .photo-preview-frame img {
+    .photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -551,26 +514,27 @@
       transform-origin: center center;
     }
 
-    .photo-placeholder {
+    .photo-empty {
       display: flex;
       flex-direction: column;
       align-items: center;
-      color: #64748b;
+      gap: 4px;
       font-size: 11px;
       font-weight: 700;
-      gap: 4px;
+      color: var(--text-muted);
     }
 
-    .photo-controls-box {
+    .photo-tools {
       display: flex;
       flex-direction: column;
       gap: 12px;
       padding: 14px;
       border-radius: 16px;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid var(--border);
+      background-color: #ffffff;
     }
 
-    .control-row {
+    .tool-line {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -578,78 +542,80 @@
       gap: 10px;
     }
 
-    .zoom-slider {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
+    .btn-cluster {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
 
-    /* ---------------------------------------------------------------------
-       DYNAMIC LIST ITEMS (EXPERIENCE, EDUCATION, SKILLS, LANGUAGES)
-       --------------------------------------------------------------------- */
-    .sub-item-card {
+    /* =====================================================================
+       LIST CARDS (EXPERIENCE, EDUCATION, SKILLS, LANGUAGES)
+       ===================================================================== */
+    .item-card {
       display: flex;
       flex-direction: column;
       gap: 10px;
       padding: 14px;
       border-radius: 16px;
-      border: 1.5px solid #e2e8f0;
-      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      background-color: var(--surface-soft);
     }
 
-    .sub-item-head {
+    .item-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
-    .sub-item-badge {
+    .item-badge {
       font-size: 12.5px;
       font-weight: 800;
-      color: #334155;
+      color: var(--text-main);
     }
 
-    .chips-wrap {
+    .tags-box {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
     }
 
-    .chip-suggest {
+    .suggest-tag {
       padding: 5px 11px;
       border-radius: 999px;
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
-      color: #334155;
+      border: 1.5px solid #c8dbd3;
+      background-color: #ffffff;
+      color: var(--text-main);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .chip-suggest:hover {
+    .suggest-tag:hover {
       border-color: var(--accent);
       color: var(--accent);
     }
 
-    .skill-pill {
+    .skill-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 11px;
       border-radius: 11px;
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
+      border: 1.5px solid #c8dbd3;
+      background-color: #ffffff;
       font-size: 12.5px;
       font-weight: 700;
     }
 
-    .skill-pill-remove {
+    .skill-del {
       width: 22px;
       height: 22px;
       border-radius: 999px;
       border: none;
-      background: #f1f5f9;
-      color: #475569;
+      background-color: #eef5f1;
+      color: var(--text-muted);
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -657,27 +623,27 @@
       justify-content: center;
     }
 
-    .skill-pill-remove:hover {
-      background: #fee2e2;
+    .skill-del:hover {
+      background-color: var(--danger-soft);
       color: var(--danger);
     }
 
-    .lang-row {
+    .lang-item {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    /* ---------------------------------------------------------------------
-       LIVE A4 SHEET PREVIEW & PRINT RULES
-       --------------------------------------------------------------------- */
-    .preview-col {
+    /* =====================================================================
+       LIVE A4 PREVIEW & PRINT STYLES
+       ===================================================================== */
+    .preview-pane {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .preview-hint-bar {
+    .preview-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -688,7 +654,7 @@
       padding: 0 4px;
     }
 
-    .a4-viewport {
+    .a4-frame {
       width: 100%;
       overflow: hidden;
       display: flex;
@@ -697,27 +663,27 @@
       padding: 4px 0 12px;
     }
 
-    .a4-scale-holder {
+    .a4-scaler {
       transform-origin: top center;
     }
 
-    #cv-sheet {
+    #cv-paper {
       width: 210mm;
       min-height: 297mm;
-      background: #ffffff;
+      background-color: #ffffff;
       color: #1e293b;
-      box-shadow: 0 18px 42px -16px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 18px 42px -16px rgba(16, 42, 39, 0.24), 0 0 0 1px rgba(16, 42, 39, 0.08);
       overflow: hidden;
       position: relative;
     }
 
-    .cv-avatar {
+    .cv-pic {
       overflow: hidden;
-      background: #e2e8f0;
+      background-color: #e2ece7;
       flex-shrink: 0;
     }
 
-    .cv-avatar img {
+    .cv-pic img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -733,7 +699,7 @@
     @media print {
       html,
       body {
-        background: #ffffff !important;
+        background-color: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
         width: 210mm !important;
@@ -755,14 +721,14 @@
         padding: 0 !important;
       }
 
-      .preview-col {
+      .preview-pane {
         display: block !important;
         width: 210mm !important;
         margin: 0 !important;
         padding: 0 !important;
       }
 
-      .a4-viewport {
+      .a4-frame {
         display: block !important;
         height: auto !important;
         padding: 0 !important;
@@ -770,14 +736,14 @@
         overflow: visible !important;
       }
 
-      .a4-scale-holder {
+      .a4-scaler {
         transform: none !important;
         width: 210mm !important;
         height: auto !important;
         margin: 0 !important;
       }
 
-      #cv-sheet {
+      #cv-paper {
         width: 210mm !important;
         min-height: 297mm !important;
         box-shadow: none !important;
@@ -791,12 +757,12 @@
 </head>
 <body>
   <!-- =====================================================================
-       1. TOP HEADER BAR
+       TOP HEADER
        ===================================================================== -->
-  <header class="app-header no-print">
+  <header class="top-header no-print">
     <div class="header-inner">
-      <div class="brand-box">
-        <div class="brand-icon" aria-hidden="true">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
             <polyline points="14 2 14 8 20 8" />
@@ -806,13 +772,13 @@
         </div>
         <div>
           <h1 class="brand-title">صانع السيرة الذاتية</h1>
-          <p class="brand-sub">أضف صورتك وبياناتك واحفظ سيرتك الذاتية كملف PDF محترم</p>
+          <p class="brand-sub">أنشئ سيرتك الذاتية بسهولة مع صورتك الشخصية واحفظها كملف PDF</p>
         </div>
       </div>
 
-      <div class="header-actions">
-        <button type="button" class="btn btn-soft" data-action="load-sample">بيانات تجريبية</button>
-        <button type="button" class="btn btn-outline" data-action="clear-all">تفريغ الكل</button>
+      <div class="header-btns">
+        <button type="button" class="btn btn-soft" data-action="load-sample">مثال جاهز</button>
+        <button type="button" class="btn btn-outline" data-action="clear-all">مسح الكل</button>
         <button type="button" class="btn btn-primary" data-action="print-pdf">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 6 2 18 2 18 9" />
@@ -826,17 +792,1514 @@
   </header>
 
   <!-- =====================================================================
-       IN-PAGE NOTIFICATION / CONFIRMATION BANNER
+       IN-PAGE BANNER FOR MESSAGES & CONFIRMATIONS
        ===================================================================== -->
-  <div class="banner-wrap no-print">
-    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite">
-      <span id="toast-text"></span>
-      <div id="toast-actions" class="toast-actions"></div>
+  <div class="banner-container no-print">
+    <div id="notice-banner" class="notice-banner" role="status" aria-live="polite">
+      <span id="notice-text"></span>
+      <div id="notice-actions" class="notice-actions"></div>
     </div>
   </div>
 
   <!-- =====================================================================
-       MOBILE VIEW SWITCHER
+       MOBILE VIEW SWITCHER (EDITOR / PREVIEW)
        ===================================================================== -->
-  <div class="mobile-switcher no-print">
-    <d
+  <div class="mobile-bar no-print">
+    <div class="mobile-bar-inner">
+      <button type="button" id="mob-btn-edit" class="btn btn-primary" data-action="mobile-view" data-view="edit">
+        تعديل البيانات
+      </button>
+      <button type="button" id="mob-btn-preview" class="btn btn-soft" data-action="mobile-view" data-view="preview">
+        معاينة السيرة الذاتية
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN SPLIT WORKSPACE
+       ===================================================================== -->
+  <main id="workspace" class="workspace" data-mobile-view="edit">
+    <!-- ===================================================================
+         EDITOR COLUMN
+         =================================================================== -->
+    <section class="editor-pane no-print">
+      <!-- Theme, CV Language & Layout Mode Card -->
+      <div class="card">
+        <div class="settings-grid">
+          <div class="theme-pick" role="group" aria-label="لون التصميم">
+            <button type="button" id="theme-btn-green" class="theme-chip is-active" data-action="set-theme" data-theme="green">
+              <span class="theme-dot" style="background-color: #15803d;"></span>
+              <span>أخضر هادئ</span>
+            </button>
+            <button type="button" id="theme-btn-blue" class="theme-chip" data-action="set-theme" data-theme="blue">
+              <span class="theme-dot" style="background-color: #0369a1;"></span>
+              <span>أزرق هادئ</span>
+            </button>
+          </div>
+
+          <div class="btn-cluster">
+            <div class="seg-bar" role="group" aria-label="لغة السيرة الذاتية">
+              <button type="button" id="cvlang-btn-ar" class="seg-btn is-active" data-action="set-cv-lang" data-lang="ar">
+                عربي (RTL)
+              </button>
+              <button type="button" id="cvlang-btn-en" class="seg-btn" data-action="set-cv-lang" data-lang="en">
+                English (LTR)
+              </button>
+            </div>
+
+            <div class="seg-bar" role="group" aria-label="طريقة عرض الخانات">
+              <button type="button" id="mode-btn-steps" class="seg-btn is-active" data-action="set-layout-mode" data-mode="steps">
+                خطوة بخطوة
+              </button>
+              <button type="button" id="mode-btn-all" class="seg-btn" data-action="set-layout-mode" data-mode="all">
+                صفحة واحدة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step Tabs (Shown in Step-by-Step Mode) -->
+      <nav id="steps-nav" class="card steps-nav" aria-label="أقسام السيرة الذاتية">
+        <button type="button" class="step-btn is-active" data-action="set-step" data-step="photo">1. الصورة</button>
+        <button type="button" class="step-btn" data-action="set-step" data-step="basic">2. البيانات الأساسية</button>
+        <button type="button" class="step-btn" data-action="set-step" data-step="experience">3. الخبرات</button>
+        <button type="button" class="step-btn" data-action="set-step" data-step="education">4. التعليم</button>
+        <button type="button" class="step-btn" data-action="set-step" data-step="skills">5. المهارات واللغات</button>
+      </nav>
+
+      <!-- =================================================================
+           1. PERSONAL PHOTO SECTION
+           ================================================================= -->
+      <div id="sec-photo" class="card section-block is-visible">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">1. الصورة الشخصية</h2>
+            <p class="section-hint">أضف صورتك الشخصية واختر شكل الإطار واضبط التقريب والموضع بسهولة.</p>
+          </div>
+        </div>
+
+        <div class="photo-stage">
+          <div id="photo-frame-preview" class="photo-box">
+            <img id="photo-img-preview" alt="الصورة الشخصية" style="display: none;" />
+            <div id="photo-placeholder-preview" class="photo-empty">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span>بدون صورة</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 190px;">
+            <input type="file" id="photo-file" accept="image/*" style="display: none;" />
+            <button type="button" class="btn btn-primary" data-action="choose-photo">
+              اختر صورة من جهازك
+            </button>
+            <button type="button" id="btn-remove-photo" class="btn btn-danger btn-sm" data-action="remove-photo" style="display: none;">
+              إزالة الصورة
+            </button>
+          </div>
+        </div>
+
+        <div class="photo-tools">
+          <div class="tool-line">
+            <span class="label">شكل الإطار:</span>
+            <div class="seg-bar">
+              <button type="button" id="frame-btn-circle" class="seg-btn is-active" data-action="set-frame" data-frame="circle">
+                دائري
+              </button>
+              <button type="button" id="frame-btn-rounded" class="seg-btn" data-action="set-frame" data-frame="rounded">
+                مربع بحواف ناعمة
+              </button>
+            </div>
+          </div>
+
+          <div class="tool-line">
+            <span class="label">تكبير / تصغير:</span>
+            <div class="btn-cluster">
+              <button type="button" class="btn btn-outline btn-sm" data-action="zoom-photo" data-delta="-8">-</button>
+              <span id="photo-zoom-label" style="min-width: 44px; text-align: center; font-size: 12.5px; font-weight: 800;" dir="ltr">100%</span>
+              <button type="button" class="btn btn-outline btn-sm" data-action="zoom-photo" data-delta="8">+</button>
+            </div>
+          </div>
+
+          <div class="tool-line">
+            <span class="label">تحريك الصورة داخل الإطار:</span>
+            <div class="btn-cluster">
+              <button type="button" class="btn btn-outline btn-sm" data-action="pan-photo" data-dx="0" data-dy="-6" title="أعلى">▲</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="pan-photo" data-dx="0" data-dy="6" title="أسفل">▼</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="pan-photo" data-dx="6" data-dy="0" title="يمين">►</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="pan-photo" data-dx="-6" data-dy="0" title="يسار">◄</button>
+              <button type="button" class="btn btn-soft btn-sm" data-action="reset-photo">توسيط</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-nav-footer step-only-footer" style="justify-content: flex-end;">
+          <button type="button" class="btn btn-primary" data-action="set-step" data-step="basic">
+            التالي: البيانات الأساسية ←
+          </button>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           2. BASIC INFO SECTION
+           ================================================================= -->
+      <div id="sec-basic" class="card section-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">2. البيانات الأساسية</h2>
+            <p class="section-hint">اكتب اسمك ومسمى عملك ووسائل التواصل ونبذة قصيرة عنك.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="f-name" class="label">الاسم الكامل</label>
+            <input type="text" id="f-name" class="input" data-basic="fullName" placeholder="مثال: سارة حسن علي" />
+          </div>
+
+          <div class="field">
+            <label for="f-role" class="label">المسمى الوظيفي / التخصص</label>
+            <input type="text" id="f-role" class="input" data-basic="jobTitle" placeholder="مثال: أخصائية تسويق رقمي" />
+          </div>
+
+          <div class="field">
+            <label for="f-phone" class="label">رقم الهاتف</label>
+            <input type="tel" id="f-phone" class="input" dir="ltr" style="text-align: right;" data-basic="phone" placeholder="+20 100 000 0000" />
+          </div>
+
+          <div class="field">
+            <label for="f-email" class="label">البريد الإلكتروني</label>
+            <input type="email" id="f-email" class="input" dir="ltr" style="text-align: right;" data-basic="email" placeholder="name@example.com" />
+          </div>
+
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="f-location" class="label">المدينة / الدولة</label>
+            <input type="text" id="f-location" class="input" data-basic="location" placeholder="مثال: القاهرة، مصر" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-bio" class="label">نبذة مختصرة عنك</label>
+          <textarea
+            id="f-bio"
+            class="input"
+            data-basic="bio"
+            placeholder="اكتب سطرين أو ثلاثة توضح فيها خبرتك وما الذي تقدمه..."
+          ></textarea>
+        </div>
+
+        <div class="step-nav-footer step-only-footer">
+          <button type="button" class="btn btn-soft" data-action="set-step" data-step="photo">→ السابق</button>
+          <button type="button" class="btn btn-primary" data-action="set-step" data-step="experience">التالي: الخبرات ←</button>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           3. WORK EXPERIENCE SECTION
+           ================================================================= -->
+      <div id="sec-experience" class="card section-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">3. الخبرات العملية</h2>
+            <p class="section-hint">أضف الوظائف أو الأعمال التي قمت بها.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-action="add-exp">+ إضافة خبرة</button>
+        </div>
+
+        <div id="exp-items" style="display: flex; flex-direction: column; gap: 12px;"></div>
+
+        <div class="step-nav-footer step-only-footer">
+          <button type="button" class="btn btn-soft" data-action="set-step" data-step="basic">→ السابق</button>
+          <button type="button" class="btn btn-primary" data-action="set-step" data-step="education">التالي: التعليم ←</button>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           4. EDUCATION SECTION
+           ================================================================= -->
+      <div id="sec-education" class="card section-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">4. التعليم والمؤهلات</h2>
+            <p class="section-hint">أضف شهادتك أو دراستك.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-action="add-edu">+ إضافة مؤهل</button>
+        </div>
+
+        <div id="edu-items" style="display: flex; flex-direction: column; gap: 12px;"></div>
+
+        <div class="step-nav-footer step-only-footer">
+          <button type="button" class="btn btn-soft" data-action="set-step" data-step="experience">→ السابق</button>
+          <button type="button" class="btn btn-primary" data-action="set-step" data-step="skills">التالي: المهارات واللغات ←</button>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           5. SKILLS & LANGUAGES SECTION
+           ================================================================= -->
+      <div id="sec-skills" class="card section-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">5. المهارات واللغات</h2>
+            <p class="section-hint">اختر مهارات سريعة أو اكتب مهاراتك الخاصة وأضف اللغات.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <label for="skill-input" class="label">أضف مهارة:</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="skill-input" class="input" placeholder="مثال: Excel أو خدمة العملاء" />
+            <button type="button" class="btn btn-primary" data-action="add-skill">إضافة</button>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+            <span style="font-size: 11.5px; font-weight: 700; color: var(--text-muted);">مهارات مقترحة:</span>
+            <div id="skill-suggestions" class="tags-box"></div>
+          </div>
+
+          <div
+            id="skill-list"
+            class="tags-box"
+            style="padding: 12px; border-radius: 14px; border: 1.5px solid var(--border); background-color: var(--surface-soft);"
+          ></div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid #e6efea;">
+          <div class="section-head">
+            <span class="label" style="font-size: 14px;">اللغات</span>
+            <button type="button" class="btn btn-outline btn-sm" data-action="add-lang">+ إضافة لغة</button>
+          </div>
+          <div id="lang-items" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </div>
+
+        <div class="step-nav-footer step-only-footer">
+          <button type="button" class="btn btn-soft" data-action="set-step" data-step="education">→ السابق</button>
+          <button type="button" class="btn btn-primary" data-action="print-pdf">حفظ / طباعة PDF</button>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); padding: 0 6px;">
+        <span id="save-indicator" style="color: var(--accent); font-weight: 700;">يتم حفظ بياناتك تلقائيًا</span>
+        <span>ورقة قياسية: A4</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         LIVE A4 CV PREVIEW COLUMN
+         =================================================================== -->
+    <section class="preview-pane">
+      <div class="preview-meta no-print">
+        <strong style="color: var(--text-main);">معاينة مباشرة للسيرة الذاتية (A4)</strong>
+        <span>لحفظها كـ PDF: اضغط <strong>«حفظ / طباعة PDF»</strong> واختر <strong>Save as PDF</strong></span>
+      </div>
+
+      <div id="a4-frame" class="a4-frame">
+        <div id="a4-scaler" class="a4-scaler">
+          <article id="cv-paper" dir="rtl" lang="ar"></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       PURE VANILLA INLINE JAVASCRIPT WITH CLEAN EVENT DELEGATION
+       ===================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "simple_cv_maker_v1";
+
+      var THEMES = {
+        green: {
+          accent: "#15803d",
+          soft: "#dcfce7",
+          hover: "#166534",
+          pageBg: "#f3f8f6",
+          cardSoft: "#f7fbf9",
+          border: "#d9e6e0"
+        },
+        blue: {
+          accent: "#0369a1",
+          soft: "#e0f2fe",
+          hover: "#075985",
+          pageBg: "#f2f7fb",
+          cardSoft: "#f7fbfe",
+          border: "#d5e5f0"
+        }
+      };
+
+      var SUGGESTED_SKILLS_AR = [
+        "Microsoft Excel",
+        "Microsoft Word",
+        "التواصل الفعال",
+        "العمل الجماعي",
+        "إدارة الوقت",
+        "خدمة العملاء",
+        "حل المشكلات"
+      ];
+
+      var SUGGESTED_SKILLS_EN = [
+        "Microsoft Excel",
+        "Communication",
+        "Teamwork",
+        "Time Management",
+        "Customer Service",
+        "Problem Solving",
+        "Organization"
+      ];
+
+      var LEVELS_AR = ["اللغة الأم", "ممتاز", "جيد جدًا", "جيد"];
+      var LEVELS_EN = ["Native", "Fluent", "Very Good", "Good"];
+
+      function makeSample(lang) {
+        if (lang === "en") {
+          return {
+            theme: "green",
+            cvLang: "en",
+            layoutMode: "steps",
+            activeStep: "photo",
+            photo: {
+              dataUrl: "",
+              frame: "circle",
+              zoom: 100,
+              panX: 0,
+              panY: 0
+            },
+            basic: {
+              fullName: "Sara Hassan Ali",
+              jobTitle: "Digital Marketing Specialist",
+              phone: "+20 100 123 4567",
+              email: "sara.hassan@example.com",
+              location: "Cairo, Egypt",
+              bio: "Practical and detail-oriented marketing specialist with 4 years of experience creating clear campaigns, organizing content, and supporting business growth."
+            },
+            experience: [
+              {
+                title: "Marketing Specialist",
+                place: "Green Valley Solutions",
+                period: "2023 - Present",
+                notes: "Planned monthly social media campaigns, coordinated with design teams, and tracked weekly campaign results."
+              },
+              {
+                title: "Customer & Operations Coordinator",
+                place: "Delta Commerce",
+                period: "2021 - 2023",
+                notes: "Handled client inquiries, organized daily schedules, and prepared clear weekly progress summaries."
+              }
+            ],
+            education: [
+              {
+                degree: "Bachelor of Business Administration",
+                place: "Ain Shams University",
+                year: "2021"
+              }
+            ],
+            skills: ["Microsoft Excel", "Communication", "Teamwork", "Time Management"],
+            languages: [
+              { name: "Arabic", level: "Native" },
+              { name: "English", level: "Fluent" }
+            ]
+          };
+        }
+
+        return {
+          theme: "green",
+          cvLang: "ar",
+          layoutMode: "steps",
+          activeStep: "photo",
+          photo: {
+            dataUrl: "",
+            frame: "circle",
+            zoom: 100,
+            panX: 0,
+            panY: 0
+          },
+          basic: {
+            fullName: "سارة حسن علي",
+            jobTitle: "أخصائية تسويق وإدارة محتوى",
+            phone: "+20 100 123 4567",
+            email: "sara.hassan@example.com",
+            location: "القاهرة، مصر",
+            bio: "أعمل في مجال التسويق وتنظيم المحتوى بخبرة 4 سنوات. أحرص على تقديم أفكار واضحة ومنظمة تساعد الفرق على إنجاز أعمالهم بكفاءة وسهولة."
+          },
+          experience: [
+            {
+              title: "أخصائية تسويق ومحتوى",
+              place: "شركة الوادي الأخضر",
+              period: "2023 - حتى الآن",
+              notes: "إعداد خطط المحتوى الشهرية، والتنسيق لتنفيذ الحملات، ومتابعة النتائج وتقديم تقارير مبسطة."
+            },
+            {
+              title: "منسقة تشغيل ومتابعة عملاء",
+              place: "مؤسسة الدلتا التجارية",
+              period: "2021 - 2023",
+              notes: "متابعة طلبات العملاء وحل استفساراتهم بسرعة، وتنظيم المواعيد والتقارير اليومية."
+            }
+          ],
+          education: [
+            {
+              degree: "بكالوريوس إدارة الأعمال",
+              place: "جامعة عين شمس",
+              year: "2021"
+            }
+          ],
+          skills: ["Microsoft Excel", "التواصل الفعال", "العمل الجماعي", "إدارة الوقت"],
+          languages: [
+            { name: "العربية", level: "اللغة الأم" },
+            { name: "الإنجليزية", level: "جيد جدًا" }
+          ]
+        };
+      }
+
+      function makeBlank() {
+        return {
+          theme: "green",
+          cvLang: "ar",
+          layoutMode: "steps",
+          activeStep: "photo",
+          photo: {
+            dataUrl: "",
+            frame: "circle",
+            zoom: 100,
+            panX: 0,
+            panY: 0
+          },
+          basic: {
+            fullName: "",
+            jobTitle: "",
+            phone: "",
+            email: "",
+            location: "",
+            bio: ""
+          },
+          experience: [{ title: "", place: "", period: "", notes: "" }],
+          education: [{ degree: "", place: "", year: "" }],
+          skills: [],
+          languages: [{ name: "العربية", level: "اللغة الأم" }]
+        };
+      }
+
+      var state = makeSample("ar");
+      var noticeTimer = null;
+
+      /* -------------------------------------------------------------------
+         Storage Helpers
+         ------------------------------------------------------------------- */
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          var ind = document.getElementById("save-indicator");
+          if (ind) ind.textContent = "تم حفظ بياناتك تلقائيًا";
+        } catch (err) {
+          var indErr = document.getElementById("save-indicator");
+          if (indErr) indErr.textContent = "البيانات جاهزة للطباعة الفورية";
+        }
+      }
+
+      function restore() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && parsed.basic) {
+            var base = makeBlank();
+            state = Object.assign(base, parsed);
+            state.photo = Object.assign(base.photo, parsed.photo || {});
+            state.basic = Object.assign(base.basic, parsed.basic || {});
+            state.experience = Array.isArray(parsed.experience) ? parsed.experience : [];
+            state.education = Array.isArray(parsed.education) ? parsed.education : [];
+            state.skills = Array.isArray(parsed.skills) ? parsed.skills : [];
+            state.languages = Array.isArray(parsed.languages) ? parsed.languages : [];
+          }
+        } catch (err) {
+          state = makeSample("ar");
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         In-Page Notice & Confirm Banner
+         ------------------------------------------------------------------- */
+      function closeNotice() {
+        var banner = document.getElementById("notice-banner");
+        if (banner) banner.classList.remove("is-visible", "is-error");
+      }
+
+      function showNotice(msg, cfg) {
+        var opts = cfg || {};
+        var banner = document.getElementById("notice-banner");
+        var txt = document.getElementById("notice-text");
+        var acts = document.getElementById("notice-actions");
+        if (!banner || !txt || !acts) return;
+
+        if (noticeTimer) {
+          clearTimeout(noticeTimer);
+          noticeTimer = null;
+        }
+
+        txt.textContent = msg;
+        acts.innerHTML = "";
+        banner.classList.add("is-visible");
+        banner.classList.toggle("is-error", Boolean(opts.isError));
+
+        if (typeof opts.onConfirm === "function") {
+          var okBtn = document.createElement("button");
+          okBtn.type = "button";
+          okBtn.className = "btn btn-danger btn-sm";
+          okBtn.textContent = opts.confirmText || "تأكيد";
+          okBtn.onclick = function () {
+            closeNotice();
+            opts.onConfirm();
+          };
+
+          var cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "btn btn-outline btn-sm";
+          cancelBtn.textContent = "إلغاء";
+          cancelBtn.onclick = closeNotice;
+
+          acts.appendChild(okBtn);
+          acts.appendChild(cancelBtn);
+        } else {
+          var dismissBtn = document.createElement("button");
+          dismissBtn.type = "button";
+          dismissBtn.className = "btn btn-outline btn-sm";
+          dismissBtn.textContent = "إغلاق";
+          dismissBtn.onclick = closeNotice;
+          acts.appendChild(dismissBtn);
+
+          noticeTimer = setTimeout(closeNotice, 3800);
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         Text Escaping Helpers
+         ------------------------------------------------------------------- */
+      function esc(v) {
+        return String(v || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function escBreaks(v) {
+        return esc(v).replace(/\n/g, "<br>");
+      }
+
+      function currentTheme() {
+        return THEMES[state.theme] || THEMES.green;
+      }
+
+      /* -------------------------------------------------------------------
+         Sync Controls & Editor Sections
+         ------------------------------------------------------------------- */
+      function applyThemeAndModes() {
+        var t = currentTheme();
+        var root = document.documentElement;
+        root.style.setProperty("--accent", t.accent);
+        root.style.setProperty("--accent-soft", t.soft);
+        root.style.setProperty("--accent-hover", t.hover);
+        root.style.setProperty("--bg-page", t.pageBg);
+        root.style.setProperty("--surface-soft", t.cardSoft);
+        root.style.setProperty("--border", t.border);
+
+        document.getElementById("theme-btn-green").classList.toggle("is-active", state.theme === "green");
+        document.getElementById("theme-btn-blue").classList.toggle("is-active", state.theme === "blue");
+
+        document.getElementById("cvlang-btn-ar").classList.toggle("is-active", state.cvLang === "ar");
+        document.getElementById("cvlang-btn-en").classList.toggle("is-active", state.cvLang === "en");
+
+        var isAll = state.layoutMode === "all";
+        document.getElementById("mode-btn-steps").classList.toggle("is-active", !isAll);
+        document.getElementById("mode-btn-all").classList.toggle("is-active", isAll);
+        document.getElementById("steps-nav").style.display = isAll ? "none" : "flex";
+
+        var stepFooters = document.querySelectorAll(".step-only-footer");
+        for (var f = 0; f < stepFooters.length; f++) {
+          stepFooters[f].style.display = isAll ? "none" : "flex";
+        }
+
+        var stepIds = ["photo", "basic", "experience", "education", "skills"];
+        stepIds.forEach(function (id) {
+          var sec = document.getElementById("sec-" + id);
+          if (sec) sec.classList.toggle("is-visible", isAll || state.activeStep === id);
+        });
+
+        var stepBtns = document.querySelectorAll(".step-btn");
+        for (var b = 0; b < stepBtns.length; b++) {
+          stepBtns[b].classList.toggle("is-active", stepBtns[b].getAttribute("data-step") === state.activeStep);
+        }
+
+        // Photo controls
+        var isCircle = state.photo.frame === "circle";
+        document.getElementById("frame-btn-circle").classList.toggle("is-active", isCircle);
+        document.getElementById("frame-btn-rounded").classList.toggle("is-active", !isCircle);
+
+        var frameBox = document.getElementById("photo-frame-preview");
+        var photoImg = document.getElementById("photo-img-preview");
+        var photoEmpty = document.getElementById("photo-placeholder-preview");
+        var removePhotoBtn = document.getElementById("btn-remove-photo");
+        var zoomLabel = document.getElementById("photo-zoom-label");
+
+        frameBox.style.borderRadius = isCircle ? "9999px" : "20px";
+        zoomLabel.textContent = (state.photo.zoom || 100) + "%";
+
+        if (state.photo.dataUrl) {
+          photoImg.src = state.photo.dataUrl;
+          photoImg.style.display = "block";
+          photoEmpty.style.display = "none";
+          removePhotoBtn.style.display = "inline-flex";
+          var scale = (state.photo.zoom || 100) / 100;
+          photoImg.style.transform =
+            "translate(" + (state.photo.panX || 0) + "px, " + (state.photo.panY || 0) + "px) scale(" + scale + ")";
+        } else {
+          photoImg.src = "";
+          photoImg.style.display = "none";
+          photoEmpty.style.display = "flex";
+          removePhotoBtn.style.display = "none";
+        }
+      }
+
+      function fillBasicInputs() {
+        var map = {
+          fullName: "f-name",
+          jobTitle: "f-role",
+          phone: "f-phone",
+          email: "f-email",
+          location: "f-location",
+          bio: "f-bio"
+        };
+        Object.keys(map).forEach(function (key) {
+          var el = document.getElementById(map[key]);
+          if (el) el.value = state.basic[key] || "";
+        });
+      }
+
+      function renderExperienceEditor() {
+        var wrap = document.getElementById("exp-items");
+        wrap.innerHTML = "";
+
+        if (state.experience.length === 0) {
+          wrap.innerHTML =
+            '<div style="padding:14px;border:1.5px dashed var(--border);border-radius:14px;text-align:center;font-size:13px;color:var(--text-muted);">لا توجد خبرات حاليًا. اضغط <strong>«+ إضافة خبرة»</strong> لإضافة خبرتك.</div>';
+          return;
+        }
+
+        state.experience.forEach(function (item, idx) {
+          var div = document.createElement("div");
+          div.className = "item-card";
+          div.innerHTML =
+            '<div class="item-top">' +
+            '<span class="item-badge">خبرة #' +
+            (idx + 1) +
+            "</span>" +
+            '<button type="button" class="btn btn-danger btn-sm" data-action="del-exp" data-index="' +
+            idx +
+            '">حذف</button>' +
+            "</div>" +
+            '<div class="grid-2">' +
+            '<input type="text" class="input" data-arr="experience" data-idx="' +
+            idx +
+            '" data-prop="title" placeholder="المسمى الوظيفي" value="' +
+            esc(item.title) +
+            '" />' +
+            '<input type="text" class="input" data-arr="experience" data-idx="' +
+            idx +
+            '" data-prop="place" placeholder="اسم الشركة أو الجهة" value="' +
+            esc(item.place) +
+            '" />' +
+            "</div>" +
+            '<input type="text" class="input" data-arr="experience" data-idx="' +
+            idx +
+            '" data-prop="period" placeholder="الفترة (مثال: 2022 - حتى الآن)" value="' +
+            esc(item.period) +
+            '" />' +
+            '<textarea class="input" style="min-height:66px;" data-arr="experience" data-idx="' +
+            idx +
+            '" data-prop="notes" placeholder="ماذا كنت تفعل في هذا العمل؟">' +
+            esc(item.notes) +
+            "</textarea>";
+          wrap.appendChild(div);
+        });
+      }
+
+      function renderEducationEditor() {
+        var wrap = document.getElementById("edu-items");
+        wrap.innerHTML = "";
+
+        if (state.education.length === 0) {
+          wrap.innerHTML =
+            '<div style="padding:14px;border:1.5px dashed var(--border);border-radius:14px;text-align:center;font-size:13px;color:var(--text-muted);">لا توجد مؤهلات حاليًا. اضغط <strong>«+ إضافة مؤهل»</strong> لإضافة شهادتك.</div>';
+          return;
+        }
+
+        state.education.forEach(function (item, idx) {
+          var div = document.createElement("div");
+          div.className = "item-card";
+          div.innerHTML =
+            '<div class="item-top">' +
+            '<span class="item-badge">مؤهل #' +
+            (idx + 1) +
+            "</span>" +
+            '<button type="button" class="btn btn-danger btn-sm" data-action="del-edu" data-index="' +
+            idx +
+            '">حذف</button>' +
+            "</div>" +
+            '<input type="text" class="input" data-arr="education" data-idx="' +
+            idx +
+            '" data-prop="degree" placeholder="الشهادة أو التخصص" value="' +
+            esc(item.degree) +
+            '" />' +
+            '<div class="grid-2">' +
+            '<input type="text" class="input" data-arr="education" data-idx="' +
+            idx +
+            '" data-prop="place" placeholder="الجامعة أو المدرسة أو المعهد" value="' +
+            esc(item.place) +
+            '" />' +
+            '<input type="text" class="input" data-arr="education" data-idx="' +
+            idx +
+            '" data-prop="year" placeholder="سنة التخرج" value="' +
+            esc(item.year) +
+            '" />' +
+            "</div>";
+          wrap.appendChild(div);
+        });
+      }
+
+      function renderSkillsAndLanguagesEditor() {
+        var sugWrap = document.getElementById("skill-suggestions");
+        var listWrap = document.getElementById("skill-list");
+        var langWrap = document.getElementById("lang-items");
+
+        var sugPool = state.cvLang === "en" ? SUGGESTED_SKILLS_EN : SUGGESTED_SKILLS_AR;
+        sugWrap.innerHTML = sugPool
+          .map(function (sk) {
+            return (
+              '<button type="button" class="suggest-tag" data-action="add-sug-skill" data-skill="' +
+              esc(sk) +
+              '">+ ' +
+              esc(sk) +
+              "</button>"
+            );
+          })
+          .join("");
+
+        if (state.skills.length === 0) {
+          listWrap.innerHTML = '<span style="font-size:12.5px;color:var(--text-muted);">لم تضف مهارات بعد.</span>';
+        } else {
+          listWrap.innerHTML = state.skills
+            .map(function (sk, idx) {
+              return (
+                '<span class="skill-chip">' +
+                "<span>" +
+                esc(sk) +
+                "</span>" +
+                '<button type="button" class="skill-del" data-action="del-skill" data-index="' +
+                idx +
+                '" title="حذف">×</button>' +
+                "</span>"
+              );
+            })
+            .join("");
+        }
+
+        var levels = state.cvLang === "en" ? LEVELS_EN : LEVELS_AR;
+        langWrap.innerHTML = state.languages
+          .map(function (lg, idx) {
+            var opts = levels
+              .map(function (lv) {
+                return '<option value="' + esc(lv) + '"' + (lg.level === lv ? " selected" : "") + ">" + esc(lv) + "</option>";
+              })
+              .join("");
+
+            return (
+              '<div class="lang-item">' +
+              '<input type="text" class="input" data-arr="languages" data-idx="' +
+              idx +
+              '" data-prop="name" placeholder="' +
+              (state.cvLang === "en" ? "Language (e.g. English)" : "اللغة (مثال: الإنجليزية)") +
+              '" value="' +
+              esc(lg.name) +
+              '" />' +
+              '<select class="input" style="width:140px;flex-shrink:0;" data-arr="languages" data-idx="' +
+              idx +
+              '" data-prop="level">' +
+              opts +
+              "</select>" +
+              '<button type="button" class="btn btn-danger btn-sm" data-action="del-lang" data-index="' +
+              idx +
+              '" title="حذف">×</button>' +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+
+      /* -------------------------------------------------------------------
+         Render Live A4 CV Paper
+         ------------------------------------------------------------------- */
+      function renderPaper() {
+        var paper = document.getElementById("cv-paper");
+        if (!paper) return;
+
+        var isEn = state.cvLang === "en";
+        var t = currentTheme();
+        var accent = t.accent;
+        var soft = t.soft;
+
+        paper.setAttribute("dir", isEn ? "ltr" : "rtl");
+        paper.setAttribute("lang", isEn ? "en" : "ar");
+
+        var labels = isEn
+          ? {
+              about: "About Me",
+              experience: "Work Experience",
+              education: "Education",
+              skills: "Skills",
+              languages: "Languages",
+              contact: "Contact",
+              defaultName: "Your Full Name",
+              defaultRole: "Your Job Title"
+            }
+          : {
+              about: "نبذة عني",
+              experience: "الخبرات العملية",
+              education: "التعليم والمؤهلات",
+              skills: "المهارات",
+              languages: "اللغات",
+              contact: "التواصل",
+              defaultName: "الاسم الكامل",
+              defaultRole: "المسمى الوظيفي"
+            };
+
+        var fullName = esc(state.basic.fullName.trim() || labels.defaultName);
+        var jobTitle = esc(state.basic.jobTitle.trim() || labels.defaultRole);
+        var bio = state.basic.bio.trim();
+
+        var photoHtml = "";
+        if (state.photo.dataUrl) {
+          var rad = state.photo.frame === "circle" ? "9999px" : "18px";
+          var sc = (state.photo.zoom || 100) / 100;
+          var tr = "translate(" + (state.photo.panX || 0) + "px, " + (state.photo.panY || 0) + "px) scale(" + sc + ")";
+          photoHtml =
+            '<div class="cv-pic" style="width:116px;height:116px;border-radius:' +
+            rad +
+            ";border:4px solid " +
+            accent +
+            ';">' +
+            '<img src="' +
+            state.photo.dataUrl +
+            '" alt="Personal Photo" style="transform:' +
+            tr +
+            ';" />' +
+            "</div>";
+        }
+
+        var contacts = [];
+        if (state.basic.phone.trim()) contacts.push({ icon: "📞", text: esc(state.basic.phone.trim()), ltr: true });
+        if (state.basic.email.trim()) contacts.push({ icon: "✉️", text: esc(state.basic.email.trim()), ltr: true });
+        if (state.basic.location.trim()) contacts.push({ icon: "📍", text: esc(state.basic.location.trim()), ltr: false });
+
+        var contactRow =
+          contacts.length > 0
+            ? '<div style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:12px;color:#334155;font-weight:600;">' +
+              contacts
+                .map(function (c) {
+                  return (
+                    '<span style="display:inline-flex;align-items:center;gap:5px;">' +
+                    "<span>" +
+                    c.icon +
+                    "</span>" +
+                    '<span dir="' +
+                    (c.ltr ? "ltr" : "auto") +
+                    '">' +
+                    c.text +
+                    "</span>" +
+                    "</span>"
+                  );
+                })
+                .join("") +
+              "</div>"
+            : "";
+
+        var bioBlock = bio
+          ? '<section style="margin-bottom:20px;">' +
+            '<h2 style="font-size:15px;font-weight:800;color:' +
+            accent +
+            ";background:" +
+            soft +
+            ';padding:6px 12px;border-radius:8px;margin:0 0 9px;">' +
+            labels.about +
+            "</h2>" +
+            '<p style="font-size:12.5px;line-height:1.75;color:#334155;margin:0;padding:0 4px;">' +
+            escBreaks(bio) +
+            "</p></section>"
+          : "";
+
+        var exps = state.experience.filter(function (e) {
+          return e.title.trim() || e.place.trim() || e.notes.trim();
+        });
+
+        var expBlock =
+          exps.length > 0
+            ? '<section style="margin-bottom:20px;">' +
+              '<h2 style="font-size:15px;font-weight:800;color:' +
+              accent +
+              ";background:" +
+              soft +
+              ';padding:6px 12px;border-radius:8px;margin:0 0 12px;">' +
+              labels.experience +
+              "</h2>" +
+              '<div style="display:flex;flex-direction:column;gap:12px;padding:0 4px;">' +
+              exps
+                .map(function (item) {
+                  return (
+                    '<div style="border-' +
+                    (isEn ? "left" : "right") +
+                    ":3px solid " +
+                    accent +
+                    ";padding-" +
+                    (isEn ? "left" : "right") +
+                    ':12px;">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">' +
+                    '<h3 style="font-size:13.5px;font-weight:800;color:#0f172a;margin:0;">' +
+                    esc(item.title) +
+                    (item.place ? ' <span style="font-weight:700;color:#475569;">• ' + esc(item.place) + "</span>" : "") +
+                    "</h3>" +
+                    (item.period
+                      ? '<span style="font-size:11px;font-weight:700;color:' +
+                        accent +
+                        ";background:" +
+                        soft +
+                        ';padding:2px 8px;border-radius:6px;">' +
+                        esc(item.period) +
+                        "</span>"
+                      : "") +
+                    "</div>" +
+                    (item.notes
+                      ? '<p style="font-size:12px;line-height:1.68;color:#334155;margin:5px 0 0;">' +
+                        escBreaks(item.notes) +
+                        "</p>"
+                      : "") +
+                    "</div>"
+                  );
+                })
+                .join("") +
+              "</div></section>"
+            : "";
+
+        var edus = state.education.filter(function (e) {
+          return e.degree.trim() || e.place.trim() || e.year.trim();
+        });
+
+        var eduBlock =
+          edus.length > 0
+            ? '<section style="margin-bottom:20px;">' +
+              '<h2 style="font-size:15px;font-weight:800;color:' +
+              accent +
+              ";background:" +
+              soft +
+              ';padding:6px 12px;border-radius:8px;margin:0 0 11px;">' +
+              labels.education +
+              "</h2>" +
+              '<div style="display:flex;flex-direction:column;gap:9px;padding:0 4px;">' +
+              edus
+                .map(function (item) {
+                  return (
+                    '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">' +
+                    "<div>" +
+                    '<div style="font-size:13px;font-weight:800;color:#0f172a;">' +
+                    esc(item.degree) +
+                    "</div>" +
+                    (item.place
+                      ? '<div style="font-size:12px;font-weight:600;color:#475569;">' + esc(item.place) + "</div>"
+                      : "") +
+                    "</div>" +
+                    (item.year
+                      ? '<span style="font-size:11.5px;font-weight:700;color:' +
+                        accent +
+                        ";background:" +
+                        soft +
+                        ';padding:2px 9px;border-radius:6px;">' +
+                        esc(item.year) +
+                        "</span>"
+                      : "") +
+                    "</div>"
+                  );
+                })
+                .join("") +
+              "</div></section>"
+            : "";
+
+        var langs = state.languages.filter(function (l) {
+          return l.name.trim();
+        });
+
+        var bottomGrid = "";
+        if (state.skills.length > 0 || langs.length > 0) {
+          bottomGrid = '<div style="display:flex;gap:18px;flex-wrap:wrap;">';
+          if (state.skills.length > 0) {
+            bottomGrid +=
+              '<section style="flex:1.4;min-width:230px;">' +
+              '<h2 style="font-size:15px;font-weight:800;color:' +
+              accent +
+              ";background:" +
+              soft +
+              ';padding:6px 12px;border-radius:8px;margin:0 0 10px;">' +
+              labels.skills +
+              "</h2>" +
+              '<div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 4px;">' +
+              state.skills
+                .map(function (sk) {
+                  return (
+                    '<span style="border:1.5px solid ' +
+                    accent +
+                    ";color:" +
+                    accent +
+                    ";background:" +
+                    soft +
+                    ';padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:700;">' +
+                    esc(sk) +
+                    "</span>"
+                  );
+                })
+                .join("") +
+              "</div></section>";
+          }
+          if (langs.length > 0) {
+            bottomGrid +=
+              '<section style="flex:1;min-width:180px;">' +
+              '<h2 style="font-size:15px;font-weight:800;color:' +
+              accent +
+              ";background:" +
+              soft +
+              ';padding:6px 12px;border-radius:8px;margin:0 0 10px;">' +
+              labels.languages +
+              "</h2>" +
+              '<div style="display:flex;flex-direction:column;gap:6px;padding:0 4px;font-size:12px;">' +
+              langs
+                .map(function (lg) {
+                  return (
+                    '<div style="display:flex;justify-content:space-between;gap:8px;">' +
+                    '<span style="font-weight:800;color:#0f172a;">' +
+                    esc(lg.name) +
+                    "</span>" +
+                    '<span style="font-weight:700;color:#475569;">' +
+                    esc(lg.level) +
+                    "</span>" +
+                    "</div>"
+                  );
+                })
+                .join("") +
+              "</div></section>";
+          }
+          bottomGrid += "</div>";
+        }
+
+        paper.innerHTML =
+          '<div style="padding:30px 32px;min-height:297mm;background-color:#ffffff;">' +
+          '<header style="display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:3px solid ' +
+          accent +
+          ';padding-bottom:18px;margin-bottom:20px;">' +
+          '<div style="flex:1;">' +
+          '<h1 style="font-size:26px;font-weight:800;color:#0f172a;margin:0 0 4px;line-height:1.25;">' +
+          fullName +
+          "</h1>" +
+          '<div style="font-size:15px;font-weight:800;color:' +
+          accent +
+          ';">' +
+          jobTitle +
+          "</div>" +
+          contactRow +
+          "</div>" +
+          photoHtml +
+          "</header>" +
+          bioBlock +
+          expBlock +
+          eduBlock +
+          bottomGrid +
+          "</div>";
+      }
+
+      /* -------------------------------------------------------------------
+         Responsive A4 Scaling
+         ------------------------------------------------------------------- */
+      function scalePaper() {
+        var frame = document.getElementById("a4-frame");
+        var scaler = document.getElementById("a4-scaler");
+        var paper = document.getElementById("cv-paper");
+        if (!frame || !scaler || !paper) return;
+
+        var avail = frame.clientWidth;
+        if (!avail) return;
+
+        var baseW = paper.offsetWidth || 794;
+        var ratio = Math.min(1, (avail - 8) / baseW);
+        scaler.style.transform = "scale(" + ratio + ")";
+
+        var scaledH = (paper.offsetHeight || 1123) * ratio;
+        frame.style.height = Math.ceil(scaledH + 16) + "px";
+      }
+
+      window.addEventListener("resize", scalePaper);
+
+      function addSkillValue(raw) {
+        var cleaned = String(raw || "").trim();
+        if (!cleaned) return;
+        var exists = state.skills.some(function (s) {
+          return s.toLowerCase() === cleaned.toLowerCase();
+        });
+        if (!exists) {
+          state.skills.push(cleaned);
+          persist();
+          renderSkillsAndLanguagesEditor();
+          renderPaper();
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         Event Delegation (Click, Input, Change, Keydown)
+         ------------------------------------------------------------------- */
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-action]");
+        if (!btn) return;
+
+        var act = btn.getAttribute("data-action");
+
+        if (act === "set-theme") {
+          state.theme = btn.getAttribute("data-theme") === "blue" ? "blue" : "green";
+          persist();
+          applyThemeAndModes();
+          renderPaper();
+          return;
+        }
+
+        if (act === "set-cv-lang") {
+          state.cvLang = btn.getAttribute("data-lang") === "en" ? "en" : "ar";
+          persist();
+          applyThemeAndModes();
+          renderSkillsAndLanguagesEditor();
+          renderPaper();
+          return;
+        }
+
+        if (act === "set-layout-mode") {
+          state.layoutMode = btn.getAttribute("data-mode") === "all" ? "all" : "steps";
+          persist();
+          applyThemeAndModes();
+          return;
+        }
+
+        if (act === "set-step") {
+          state.activeStep = btn.getAttribute("data-step") || "photo";
+          state.layoutMode = "steps";
+          persist();
+          applyThemeAndModes();
+          return;
+        }
+
+        if (act === "mobile-view") {
+          var v = btn.getAttribute("data-view") === "preview" ? "preview" : "edit";
+          document.getElementById("workspace").setAttribute("data-mobile-view", v);
+          document.getElementById("mob-btn-edit").className = v === "edit" ? "btn btn-primary" : "btn btn-soft";
+          document.getElementById("mob-btn-preview").className = v === "preview" ? "btn btn-primary" : "btn btn-soft";
+          if (v === "preview") scalePaper();
+          return;
+        }
+
+        if (act === "choose-photo") {
+          document.getElementById("photo-file").click();
+          return;
+        }
+
+        if (act === "remove-photo") {
+          state.photo.dataUrl = "";
+          state.photo.zoom = 100;
+          state.photo.panX = 0;
+          state.photo.panY = 0;
+          persist();
+          applyThemeAndModes();
+          renderPaper();
+          showNotice("تمت إزالة الصورة الشخصية.");
+          return;
+        }
+
+        if (act === "set-frame") {
+          state.photo.frame = btn.getAttribute("data-frame") === "rounded" ? "rounded" : "circle";
+          persist();
+          applyThemeAndModes();
+          renderPaper();
+          return;
+        }
+
+        if (act === "zoom-photo") {
+          var dZoom = parseInt(btn.getAttribute("data-delta"), 10) || 0;
+          state.photo.zoom = Math.min(160, Math.max(80, (state.photo.zoom || 100) + dZoom));
+          persist();
+          applyThemeAndModes();
+          renderPaper();
+          return;
+        }
+
+        if (act === "pan-photo") {
+          var dx = parseInt(btn.getAttribute("data-dx"), 10) || 0;
+          var dy = parseInt(btn.getAttribute("data-dy"), 10) || 0;
+          state.photo.panX = Math.min(48, Math.max(-48, (state.photo.panX || 0) + dx));
+          state.photo.panY = Math.min(48, Math.max(-48, (state.photo.panY || 0) + dy));
+          persist();
+          applyThemeAndModes();
+          renderPaper();
+          return;
+        }
+
+        if (act === "reset-photo") {
+          state.photo.zoom = 100;
+          state.photo.panX = 0;
+          state.photo.panY = 0;
+          persist();
+          applyThemeAndModes();
+          renderPaper();
+          return;
+        }
+
+        if (act === "add-exp") {
+          state.experience.push({ title: "", place: "", period: "", notes: "" });
+          persist();
+          renderExperienceEditor();
+          renderPaper();
+          return;
+        }
+
+        if (act === "del-exp") {
+          var expI = parseInt(btn.getAttribute("data-index"), 10);
+          if (!isNaN(expI)) {
+            state.experience.splice(expI, 1);
+            persist();
+            renderExperienceEditor();
+            renderPaper();
+          }
+          return;
+        }
+
+        if (act === "add-edu") {
+          state.education.push({ degree: "", place: "", year: "" });
+          persist();
+          renderEducationEditor();
+          renderPaper();
+          return;
+        }
+
+        if (act === "del-edu") {
+          var eduI = parseInt(btn.getAttribute("data-index"), 10);
+          if (!isNaN(eduI)) {
+            state.education.splice(eduI, 1);
+            persist();
+            renderEducationEditor();
+            renderPaper();
+          }
+          return;
+        }
+
+        if (act === "add-skill") {
+          var inp = document.getElementById("skill-input");
+          addSkillValue(inp.value);
+          inp.value = "";
+          inp.focus();
+          return;
+        }
+
+        if (act === "add-sug-skill") {
+          addSkillValue(btn.getAttribute("data-skill"));
+          return;
+        }
+
+        if (act === "del-skill") {
+          var skI = parseInt(btn.getAttribute("data-index"), 10);
+          if (!isNaN(skI)) {
+            state.skills.splice(skI, 1);
+            persist();
+            renderSkillsAndLanguagesEditor();
+            renderPaper();
+          }
+          return;
+        }
+
+        if (act === "add-lang") {
+          state.languages.push({
+            name: "",
+            level: state.cvLang === "en" ? "Very Good" : "جيد جدًا"
+          });
+          persist();
+          renderSkillsAndLanguagesEditor();
+          renderPaper();
+          return;
+        }
+
+        if (act === "del-lang") {
+          var lgI = parseInt(btn.getAttribute("data-index"), 10);
+          if (!isNaN(lgI)) {
+            state.languages.splice(lgI, 1);
+            persist();
+            renderSkillsAndLanguagesEditor();
+            renderPaper();
+          }
+          return;
+        }
+
+        if (act === "load-sample") {
+          var keepPhoto = state.photo;
+          var keepMode = state.layoutMode;
+          state = makeSample(state.cvLang);
+          state.layoutMode = keepMode;
+          if (keepPhoto && keepPhoto.dataUrl) state.photo = keepPhoto;
+          persist();
+          renderAll();
+          showNotice("تم تحميل مثال جاهز — عدّل البيانات كما تحب.");
+          return;
+        }
+
+        if (act === "clear-all") {
+          showNotice("هل تريد مسح جميع البيانات والبدء من جديد؟", {
+            confirmText: "نعم، امسح الكل",
+            onConfirm: function () {
+              state = makeBlank();
+              persist();
+              renderAll();
+              showNotice("تم مسح جميع الحقول.");
+            }
+          });
+          return;
+        }
+
+        if (act === "print-pdf") {
+          var scaler = document.getElementById("a4-scaler");
+          if (scaler) scaler.style.transform = "none";
+
+          var oldTitle = document.title;
+          var cleanName = (state.basic.fullName || "").trim();
+          if (cleanName) document.title = "CV - " + cleanName;
+
+          window.print();
+
+          setTimeout(function () {
+            document.title = oldTitle;
+            scalePaper();
+          }, 350);
+        }
+      });
+
+      document.addEventListener("input", function (e) {
+        var el = e.target;
+
+        var basicProp = el.getAttribute("data-basic");
+        if (basicProp && Object.prototype.hasOwnProperty.call(state.basic, basicProp)) {
+          state.basic[basicProp] = el.value;
+          persist();
+          renderPaper();
+          return;
+        }
+
+        var arrName = el.getAttribute("data-arr");
+        var idx = parseInt(el.getAttribute("data-idx"), 10);
+        var prop = el.getAttribute("data-prop");
+        if (arrName && !isNaN(idx) && prop && Array.isArray(state[arrName]) && state[arrName][idx]) {
+          state[arrName][idx][prop] = el.value;
+          persist();
+          renderPaper();
+        }
+      });
+
+      document.addEventListener("change", function (e) {
+        var el = e.target;
+
+        if (el.id === "photo-file") {
+          var file = el.files && el.files[0];
+          if (!file) return;
+
+          if (!file.type || file.type.indexOf("image/") !== 0) {
+            showNotice("اختر ملف صورة صالحًا (مثل JPG أو PNG).", { isError: true });
+            return;
+          }
+
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var maxDim = 560;
+              var w = img.width;
+              var h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w > h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              var canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              var ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+
+              state.photo.dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+              state.photo.zoom = 100;
+              state.photo.panX = 0;
+              state.photo.panY = 0;
+
+              persist();
+              applyThemeAndModes();
+              renderPaper();
+              showNotice("تمت إضافة صورتك الشخصية بنجاح.");
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+          el.value = "";
+          return;
+        }
+
+        var arrName = el.getAttribute("data-arr");
+        var idx = parseInt(el.getAttribute("data-idx"), 10);
+        var prop = el.getAttribute("data-prop");
+        if (arrName && !isNaN(idx) && prop && Array.isArray(state[arrName]) && state[arrName][idx]) {
+          state[arrName][idx][prop] = el.value;
+          persist();
+          renderPaper();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.target && e.target.id === "skill-input" && e.key === "Enter") {
+          e.preventDefault();
+          addSkillValue(e.target.value);
+          e.target.value = "";
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         Initial Render
+         ------------------------------------------------------------------- */
+      function renderAll() {
+        applyThemeAndModes();
+        fillBasicInputs();
+        renderExperienceEditor();
+        renderEducationEditor();
+        renderSkillsAndLanguagesEditor();
+        renderPaper();
+        scalePaper();
+      }
+
+      restore();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
+```
